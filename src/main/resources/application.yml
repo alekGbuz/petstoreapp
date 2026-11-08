@@ -6,8 +6,8 @@ petstore:
       url: ${PETSTOREPRODUCTSERVICE_URL:http://localhost:8082}
     order:
       url: ${PETSTOREORDERSERVICE_URL:http://localhost:8083}
-    orderitemsreserver:
-      url: ${ORDERITEMSRESERVER_URL:http://localhost:7071}
+    servicebus:
+      queue-name: ${SERVICE_BUS_QUEUE_NAME:order-items-queue}
   security:
     # Enable in Module 10
     enabled: ${PETSTORE_SECURITY_ENABLED:false}
@@ -43,6 +43,9 @@ spring:
       enabled: false
     refresh:
       enabled: false
+    azure:
+      servicebus:
+        connection-string: ${SERVICE_BUS_CONNECTION_STRING:}
   security:
     # Used in Module 10
     oauth2:

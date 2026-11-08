@@ -1,6 +1,5 @@
 package com.chtrembl.petstoreapp.service;
 
-import com.chtrembl.petstoreapp.client.OrderItemsReserverClient;
 import com.chtrembl.petstoreapp.client.OrderServiceClient;
 import com.chtrembl.petstoreapp.exception.OrderServiceException;
 import com.chtrembl.petstoreapp.model.Order;
@@ -31,7 +30,7 @@ public class OrderManagementService {
 
     private final User sessionUser;
     private final OrderServiceClient orderServiceClient;
-    private final OrderItemsReserverClient orderItemsReserverClient;
+    private final OrderItemsReserverSender orderItemsReserverSender;
 
     public void updateOrder(long productId, int quantity, boolean completeOrder) {
         MDC.put(OPERATION, "updateOrder");
@@ -53,7 +52,7 @@ public class OrderManagementService {
 
             if (!completeOrder) {
                 try {
-                    orderItemsReserverClient.reserveOrderItems(serializeOrder(resultOrder));
+                    orderItemsReserverSender.reserveOrderItems(serializeOrder(resultOrder));
                     log.info("Reserved order items for session: {}", this.sessionUser.getSessionId());
                 } catch (Exception e) {
                     log.warn("Unable to reserve order items (non-critical): {}", e.getMessage());
